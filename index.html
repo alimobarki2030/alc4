@@ -132,6 +132,8 @@ body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);min-he
 .b20 .bc-num{color:#C2410C}
 .b21 .bc-accent{background:#F0FDFA;color:#0F766E}
 .b21 .bc-num{color:#0F766E}
+.b22 .bc-accent{background:#FEF2F2;color:#B91C1C}
+.b22 .bc-num{color:#B91C1C}
 
 .book-card{background:var(--card);border-radius:20px;border:2px solid var(--bdr);
   overflow:hidden;transition:all .22s;position:relative;text-decoration:none;
@@ -556,6 +558,8 @@ const BOOKS=[
     topics:['Cooking across America', 'Moving towards peace', 'Automotive Systems: Part I', 'Automotive Systems: Part II'],cls:'b20',lessons:4,available:true},
   {id:'book21',num:21,href:'book21',title:'21',name:'الأولمبياد والعلوم والقضاء',nameEn:'Olympics, Science & Justice',sub:'المدينة الأولمبية · المختبر · القضاء · السلطة العسكرية',
     topics:['An Olympic city', 'In the science lab', 'Civilian and military justice', 'Military authority'],cls:'b21',lessons:4,available:true},
+  {id:'book22',num:22,href:'book22',title:'22',name:'الأبطال والشرطة والعُدد',nameEn:'Heroes, Police & Tools',sub:'الأبطال · الشرطة · الورشة · الأسلحة',
+    topics:['Heroes', 'Law enforcement', 'A weekend project', 'Firearms in America'],cls:'b22',lessons:4,available:true},
 ];
 // المستويات: كل مستوى ستة كتب (الأول 1–6، الثاني 7–12، الثالث 13–18 …)
 const LEVELS=[{n:1,name:'المستوى الأول',from:1,to:6},{n:2,name:'المستوى الثاني',from:7,to:12},{n:3,name:'المستوى الثالث',from:13,to:18},{n:4,name:'المستوى الرابع',from:19,to:24}];

@@ -136,6 +136,8 @@ body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);min-he
 .b22 .bc-num{color:#B91C1C}
 .b23 .bc-accent{background:#F7FEE7;color:#4D7C0F}
 .b23 .bc-num{color:#4D7C0F}
+.b24 .bc-accent{background:#FFF7ED;color:#7C2D12}
+.b24 .bc-num{color:#7C2D12}
 
 .book-card{background:var(--card);border-radius:20px;border:2px solid var(--bdr);
   overflow:hidden;transition:all .22s;position:relative;text-decoration:none;
@@ -564,6 +566,8 @@ const BOOKS=[
     topics:['Heroes', 'Law enforcement', 'A weekend project', 'Firearms in America'],cls:'b22',lessons:4,available:true},
   {id:'book23',num:23,href:'book23',title:'23',name:'العلوم والإسعاف والخرائط',nameEn:'Science, First Aid & Maps',sub:'العلوم · الإسعافات · الخرائط · المشاة والمدفعية',
     topics:['Topics in science', 'First aid', 'Using maps', 'Infantry and Field Artillery'],cls:'b23',lessons:4,available:true},
+  {id:'book24',num:24,href:'book24',title:'24',name:'المباني والطيران والبيئة',nameEn:'Buildings, Aircraft & Earth',sub:'المباني · الطائرات · الأرض · المستشفى العائم',
+    topics:['Amazing buildings', 'Aircraft', 'Talking about our earth', 'A floating hospital'],cls:'b24',lessons:4,available:true},
 ];
 // المستويات: كل مستوى ستة كتب (الأول 1–6، الثاني 7–12، الثالث 13–18 …)
 const LEVELS=[{n:1,name:'المستوى الأول',from:1,to:6},{n:2,name:'المستوى الثاني',from:7,to:12},{n:3,name:'المستوى الثالث',from:13,to:18},{n:4,name:'المستوى الرابع',from:19,to:24}];

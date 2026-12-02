@@ -130,6 +130,8 @@ body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);min-he
 .b19 .bc-num{color:#9333EA}
 .b20 .bc-accent{background:#FFF7ED;color:#C2410C}
 .b20 .bc-num{color:#C2410C}
+.b21 .bc-accent{background:#F0FDFA;color:#0F766E}
+.b21 .bc-num{color:#0F766E}
 
 .book-card{background:var(--card);border-radius:20px;border:2px solid var(--bdr);
   overflow:hidden;transition:all .22s;position:relative;text-decoration:none;
@@ -552,16 +554,18 @@ const BOOKS=[
     topics:['The family tree', 'First responders', 'A call to duty', 'Coming to America'],cls:'b19',lessons:4,available:true},
   {id:'book20',num:20,href:'book20',title:'20',name:'الطبخ والسلام والسيّارات',nameEn:'Cooking, Peace & Cars',sub:'الطبخ · السلام · أنظمة السيّارة',
     topics:['Cooking across America', 'Moving towards peace', 'Automotive Systems: Part I', 'Automotive Systems: Part II'],cls:'b20',lessons:4,available:true},
+  {id:'book21',num:21,href:'book21',title:'21',name:'الأولمبياد والعلوم والقضاء',nameEn:'Olympics, Science & Justice',sub:'المدينة الأولمبية · المختبر · القضاء · السلطة العسكرية',
+    topics:['An Olympic city', 'In the science lab', 'Civilian and military justice', 'Military authority'],cls:'b21',lessons:4,available:true},
 ];
 // المستويات: كل مستوى ستة كتب (الأول 1–6، الثاني 7–12، الثالث 13–18 …)
 const LEVELS=[{n:1,name:'المستوى الأول',from:1,to:6},{n:2,name:'المستوى الثاني',from:7,to:12},{n:3,name:'المستوى الثالث',from:13,to:18},{n:4,name:'المستوى الرابع',from:19,to:24}];
 // المستويات المتقدّمة (3 فأعلى) مخفية افتراضياً حتى لا تشتّت طلاب المستويين الأول والثاني
 const ADV_FROM=3;
+// لا نحفظ الفتح: تبقى مخفية عند كل زيارة حتى لو ضغطها الطالب من باب الفضول
 let ADV=false;
-try{ADV=localStorage.getItem('home_adv')==='1';}catch(e){}
 const lvlOf=num=>LEVELS.find(l=>num>=l.from&&num<=l.to);
 let LEVEL=(lvlOf(+(CURRENT_BOOK||'').replace('book',''))||LEVELS[0]).n;
-try{const sv=+localStorage.getItem('home_level');if(LEVELS.some(l=>l.n===sv))LEVEL=sv;}catch(e){}
+try{const sv=+localStorage.getItem('home_level');if(LEVELS.some(l=>l.n===sv)&&sv<3)LEVEL=sv;}catch(e){}
 
 // النقر على الهيرو (أو Enter/Space) ينزل بسلاسة إلى قائمة الكتب — يحترم
 // تفضيل تقليل الحركة فيقفز مباشرة بدل التمرير المتحرّك.
@@ -583,7 +587,7 @@ function render_books(){
   const more=document.getElementById('lvl-more');
   more.style.display=hasAdv?'':'none';
   more.textContent=ADV?'إخفاء المستويات المتقدّمة ▴':'المستويات المتقدّمة ▾';
-  more.onclick=()=>{ADV=!ADV;if(!ADV&&LEVEL>=ADV_FROM){LEVEL=1;try{localStorage.setItem('home_level',1);}catch(e){}}try{localStorage.setItem('home_adv',ADV?'1':'0');}catch(e){}render_books();};
+  more.onclick=()=>{ADV=!ADV;if(!ADV&&LEVEL>=ADV_FROM){LEVEL=1;try{localStorage.setItem('home_level',1);}catch(e){}}render_books();};
   document.getElementById('lvl-tabs').innerHTML=lv.map(l=>`<button class="lvl-tab${l.n===LEVEL?' on':''}" data-l="${l.n}" role="tab">${l.name}<small dir="ltr">${(()=>{const n=BOOKS.filter(b=>b.num>=l.from&&b.num<=l.to).map(b=>b.num);const lo=Math.min(...n),hi=Math.max(...n);return lo===hi?'Book '+lo:'Books '+lo+'–'+hi;})()}</small></button>`).join('');
   document.querySelectorAll('.lvl-tab').forEach(t=>t.onclick=()=>{LEVEL=+t.dataset.l;try{localStorage.setItem('home_level',LEVEL);}catch(e){}render_books();});
   const L=LEVELS.find(l=>l.n===LEVEL);

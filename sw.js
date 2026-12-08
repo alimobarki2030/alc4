@@ -1,4 +1,4 @@
-const CACHE_NAME='alc-v179';
+const CACHE_NAME='alc-v180';
 // Audio lives in its own size-capped cache so the mp3s can never pile
 // into (or get wiped alongside) the versioned app cache.
 // v2: audio re-generated at higher fidelity (48kHz/192kbps) — bumping the
@@ -21,7 +21,7 @@ const CORE_ASSETS=[
   '/js/concepts-prep.js','/js/concepts-art.js','/js/concepts-wh.js',
   '/js/concepts-pronouns.js','/js/concepts-modals.js','/js/concepts-time.js',
   '/js/concepts-irregular.js',
-  '/js/data-book1.js','/js/data-book2.js','/js/data-book3.js','/js/data-book4.js','/js/data-book5.js','/js/data-book6.js','/js/data-book7.js','/js/data-book8.js','/js/data-book9.js','/js/data-book10.js','/js/data-book11.js','/js/data-book12.js','/js/data-book13.js','/js/data-book14.js','/js/data-book15.js','/js/data-book16.js','/js/data-book17.js','/js/data-book18.js','/js/data-book19.js','/js/data-book20.js','/js/data-book21.js','/js/data-book22.js','/js/data-book23.js','/js/data-book24.js',
+  '/js/theme.js','/js/data-book1.js','/js/data-book2.js','/js/data-book3.js','/js/data-book4.js','/js/data-book5.js','/js/data-book6.js','/js/data-book7.js','/js/data-book8.js','/js/data-book9.js','/js/data-book10.js','/js/data-book11.js','/js/data-book12.js','/js/data-book13.js','/js/data-book14.js','/js/data-book15.js','/js/data-book16.js','/js/data-book17.js','/js/data-book18.js','/js/data-book19.js','/js/data-book20.js','/js/data-book21.js','/js/data-book22.js','/js/data-book23.js','/js/data-book24.js',
   '/alc.png','/icon-192.png','/icon-512.png','/hero-bg.webp','/hero-bg.jpg'
 ];
 

@@ -980,13 +980,13 @@ button:focus-visible,[role="button"]:focus-visible,a:focus-visible{
 }
 
 /* ═══════════════════════════════════════════════════════════
-   الوضع الليلي (Dark Mode) — يُفعَّل تلقائياً حسب إعداد الجهاز.
+   الوضع الليلي (Dark Mode) — يُفعَّل بزر التبديل أعلى الصفحة (js/theme.js).
    يعيد تعريف متغيّرات الألوان الأساسية (فيغطّي كل var(--…))،
    ثم يعالج الأسطح الملوّنة الفاتحة "الجزيرية" حسب العائلة اللونية.
    ملاحظة: أزرار النافبار/الهيرو كحلية أصلاً فتبقى كما هي.
    ═══════════════════════════════════════════════════════════ */
-@media (prefers-color-scheme: dark){
-  :root{
+html[data-theme="dark"]{color-scheme:dark}
+  html[data-theme="dark"]{
     --bg:#0E1524;            /* خلفية الصفحة */
     --card:#182138;          /* البطاقات والأسطح */
     --txt:#E6EBF5;           /* النص الأساسي */
@@ -997,69 +997,59 @@ button:focus-visible,[role="button"]:focus-visible,a:focus-visible{
     --ok-bg:#14351E;--ok-txt:#7EE787;   /* تغذية: صحيح */
     --no-bg:#3A171B;--no-txt:#FF9C9C;   /* تغذية: خطأ */
   }
-  body{background:var(--bg);color:var(--txt)}
+  html[data-theme="dark"] body{background:var(--bg);color:var(--txt)}
 
   /* عناوين ونصوص كانت تستخدم --navy كلونٍ داكن → تُضاء.
      (خلفيات --navy الكحلية للنافبار/الأزرار تبقى داكنة كما هي.)
      تأتي قبل مجموعات العائلات اللونية ليفوز لون العائلة على أسطحها. */
-  .lhdr h2,.sec-hdr h3,.gbox-title h3,.fbox,.exrow,.ven,.qtxt,.wo-bank-chip,
-  .fib-sentence,.mscore,.vcard .vw,.pr-base,.dq-word,.dq-word-ar,.dq-opt,.dq-input,
-  .gcard-title,.rule-box .rb-text,.ex-row .ex-text,.ex2-en,.ex2-fix,.chk-q,.qa-txt,
-  .prep-hint,.prep-ex .pe-en,.pq-title,.pq-sent,.pq-opt,.art-chip,.wh-chip .wc-en,
-  .sp-ar,.sp-input,.sp-donetxt,.tl-lbl,.tm-chip,.cblock-h,.order-ex .en,.trig-en,
-  .story-line .en,.except-row,.iv-base,.iv-base-big,.iv-done .t,.yt-tab b,.lv-title,
-  .wip-card .wip-t,.vocab-note,#access-gate .ag-brand,#access-gate h2{color:var(--txt)}
+  html[data-theme="dark"] .lhdr h2,html[data-theme="dark"] .sec-hdr h3,html[data-theme="dark"] .gbox-title h3,html[data-theme="dark"] .fbox,html[data-theme="dark"] .exrow,html[data-theme="dark"] .ven,html[data-theme="dark"] .qtxt,html[data-theme="dark"] .wo-bank-chip,html[data-theme="dark"] .fib-sentence,html[data-theme="dark"] .mscore,html[data-theme="dark"] .vcard .vw,html[data-theme="dark"] .pr-base,html[data-theme="dark"] .dq-word,html[data-theme="dark"] .dq-word-ar,html[data-theme="dark"] .dq-opt,html[data-theme="dark"] .dq-input,html[data-theme="dark"] .gcard-title,html[data-theme="dark"] .rule-box .rb-text,html[data-theme="dark"] .ex-row .ex-text,html[data-theme="dark"] .ex2-en,html[data-theme="dark"] .ex2-fix,html[data-theme="dark"] .chk-q,html[data-theme="dark"] .qa-txt,html[data-theme="dark"] .prep-hint,html[data-theme="dark"] .prep-ex .pe-en,html[data-theme="dark"] .pq-title,html[data-theme="dark"] .pq-sent,html[data-theme="dark"] .pq-opt,html[data-theme="dark"] .art-chip,html[data-theme="dark"] .wh-chip .wc-en,html[data-theme="dark"] .sp-ar,html[data-theme="dark"] .sp-input,html[data-theme="dark"] .sp-donetxt,html[data-theme="dark"] .tl-lbl,html[data-theme="dark"] .tm-chip,html[data-theme="dark"] .cblock-h,html[data-theme="dark"] .order-ex .en,html[data-theme="dark"] .trig-en,html[data-theme="dark"] .story-line .en,html[data-theme="dark"] .except-row,html[data-theme="dark"] .iv-base,html[data-theme="dark"] .iv-base-big,html[data-theme="dark"] .iv-done .t,html[data-theme="dark"] .yt-tab b,html[data-theme="dark"] .lv-title,html[data-theme="dark"] .wip-card .wip-t,html[data-theme="dark"] .vocab-note,html[data-theme="dark"] #access-gate .ag-brand,html[data-theme="dark"] #access-gate h2{color:var(--txt)}
 
   /* حقول الكتابة: كانت خلفيتها بيضاء والنص فاتح → غير واضح. نجعلها سطحًا داكنًا
      بنصٍّ فاتح، ونُبقي نص الحقل المعطّل واضحًا (بعض المتصفحات تُبهته). */
-  .dq-input,.sp-input{background:var(--bg);border-color:var(--bdr)}
-  .dq-input::placeholder,.sp-input::placeholder{color:var(--muted)}
-  .dq-input:disabled,.sp-input:disabled{opacity:1;-webkit-text-fill-color:var(--txt)}
+  html[data-theme="dark"] .dq-input,html[data-theme="dark"] .sp-input{background:var(--bg);border-color:var(--bdr)}
+  html[data-theme="dark"] .dq-input::placeholder,html[data-theme="dark"] .sp-input::placeholder{color:var(--muted)}
+  html[data-theme="dark"] .dq-input:disabled,html[data-theme="dark"] .sp-input:disabled{opacity:1;-webkit-text-fill-color:var(--txt)}
 
   /* — أسطح رمادية/سليت فاتحة — */
-  .learn-tabs,.gcard-head.open,.qa-pair,.prep-ex,.iv-card,.tap-hint,
-  .gcard-head:hover,.yt-tab.on{background:#1B2438;border-color:var(--bdr)}
-  .wo-hint-btn:disabled{background:#161d2e}
-  .tl-dot{background:#3A465F}
+  html[data-theme="dark"] .learn-tabs,html[data-theme="dark"] .gcard-head.open,html[data-theme="dark"] .qa-pair,html[data-theme="dark"] .prep-ex,html[data-theme="dark"] .iv-card,html[data-theme="dark"] .tap-hint,html[data-theme="dark"] .gcard-head:hover,html[data-theme="dark"] .yt-tab.on{background:#1B2438;border-color:var(--bdr)}
+  html[data-theme="dark"] .wo-hint-btn:disabled{background:#161d2e}
+  html[data-theme="dark"] .tl-dot{background:#3A465F}
 
   /* صندوق القاعدة: خلفيته فاتحة ثابتة والنص أُضيء (var(--txt)) فصار غير واضح.
      نعطيه سطحًا داكنًا ليتباين مع النص الفاتح، ونضبط الأجزاء الداخلية. */
-  .rule-box{background:linear-gradient(135deg,#12233C,#0F2A24);border-right-color:var(--b)}
-  .rule-box .rb-part{background:rgba(255,255,255,.05);border-color:var(--bdr)}
-  .rule-box .rb-pd{color:var(--muted)}
+  html[data-theme="dark"] .rule-box{background:linear-gradient(135deg,#12233C,#0F2A24);border-right-color:var(--b)}
+  html[data-theme="dark"] .rule-box .rb-part{background:rgba(255,255,255,.05);border-color:var(--bdr)}
+  html[data-theme="dark"] .rule-box .rb-pd{color:var(--muted)}
 
   /* — عائلة أخضر (صحيح/مفتاح/كشف) — */
-  .fbox.key,.exrow.ok,.wo-reveal,.dd-reveal,.ex-row.ok,.ex2.ok,.b-when{
+  html[data-theme="dark"] .fbox.key,html[data-theme="dark"] .exrow.ok,html[data-theme="dark"] .wo-reveal,html[data-theme="dark"] .dd-reveal,html[data-theme="dark"] .ex-row.ok,html[data-theme="dark"] .ex2.ok,html[data-theme="dark"] .b-when{
     background:#123024;border-color:#1F5A3A;color:#8FE9B0}
 
   /* — عائلة أزرق — */
-  .fbox.verb,.exrow,.match-item.selected,.b-mean,.zoom-cap,
-  .qa-row.q .qa-tag,.ring-in{background:#12243E;border-color:#274870;color:#8EC5FF}
+  html[data-theme="dark"] .fbox.verb,html[data-theme="dark"] .exrow,html[data-theme="dark"] .match-item.selected,html[data-theme="dark"] .b-mean,html[data-theme="dark"] .zoom-cap,html[data-theme="dark"] .qa-row.q .qa-tag,html[data-theme="dark"] .ring-in{background:#12243E;border-color:#274870;color:#8EC5FF}
 
   /* — عائلة بنفسجي/نيلي/وردي — */
-  .past-sec,.qa-row.a .qa-tag,.prep-hint,.am-any,.vowel-chip,.b-order,
-  .oc.dur,.iv-intro,.chk-box{background:#1E1B3A;border-color:#3A3170;color:#C4B5FF}
-  .sp-restart:hover{background:#3A1F34}
+  html[data-theme="dark"] .past-sec,html[data-theme="dark"] .qa-row.a .qa-tag,html[data-theme="dark"] .prep-hint,html[data-theme="dark"] .am-any,html[data-theme="dark"] .vowel-chip,html[data-theme="dark"] .b-order,html[data-theme="dark"] .oc.dur,html[data-theme="dark"] .iv-intro,html[data-theme="dark"] .chk-box{background:#1E1B3A;border-color:#3A3170;color:#C4B5FF}
+  html[data-theme="dark"] .sp-restart:hover{background:#3A1F34}
 
   /* — عائلة كهرماني/برتقالي (تلميحات وقصص واستثناءات) — */
-  .wo-hint-btn,.sound-tip,.rank-tip,.am-the,.art-note,.b-bad,.mind-link,
-  .story-box,.except-box,.iv-note,.yt-note,.ring-at,.ex2.no{
+  html[data-theme="dark"] .wo-hint-btn,html[data-theme="dark"] .sound-tip,html[data-theme="dark"] .rank-tip,html[data-theme="dark"] .am-the,html[data-theme="dark"] .art-note,html[data-theme="dark"] .b-bad,html[data-theme="dark"] .mind-link,html[data-theme="dark"] .story-box,html[data-theme="dark"] .except-box,html[data-theme="dark"] .iv-note,html[data-theme="dark"] .yt-note,html[data-theme="dark"] .ring-at,html[data-theme="dark"] .ex2.no{
     background:#2A2110;border-color:#5A4620;color:#F2C879}
-  .wo-hint-btn:hover:not(:disabled){background:#3A2C14}
-  .sp-btn.hint{background:#2A2110;color:#F2C879}
-  .sp-btn.hint:hover{background:#3A2C14}
+  html[data-theme="dark"] .wo-hint-btn:hover:not(:disabled){background:#3A2C14}
+  html[data-theme="dark"] .sp-btn.hint{background:#2A2110;color:#F2C879}
+  html[data-theme="dark"] .sp-btn.hint:hover{background:#3A2C14}
 
   /* — عائلة أحمر (خطأ) — */
-  .fbox.neg,.exrow.no,.ex-row.no,.chk-opt.no,.iv-btn.hard{
+  html[data-theme="dark"] .fbox.neg,html[data-theme="dark"] .exrow.no,html[data-theme="dark"] .ex-row.no,html[data-theme="dark"] .chk-opt.no,html[data-theme="dark"] .iv-btn.hard{
     background:#331519;border-color:#6B2A2E;color:#FF9C9C}
 
   /* — صناديق التلميح ذات النص الداكن المكتوب مباشرة — */
-  .iv-note{color:#F2C879}
-  .fchip.k{color:#0E1524}   /* نص كحلي على شارة كهرمانية ساطعة: يبقى داكناً */
+  html[data-theme="dark"] .iv-note{color:#F2C879}
+  html[data-theme="dark"] .fchip.k{color:#0E1524}   /* نص كحلي على شارة كهرمانية ساطعة: يبقى داكناً */
 
   /* — جداول: خطوط الفصل — */
-  .ctbl td,.stbl td,.rtbl td,.ctab td,.stab td,.rktab td{border-bottom-color:var(--bdr)}
+  html[data-theme="dark"] .ctbl td,html[data-theme="dark"] .stbl td,html[data-theme="dark"] .rtbl td,html[data-theme="dark"] .ctab td,html[data-theme="dark"] .stab td,html[data-theme="dark"] .rktab td{border-bottom-color:var(--bdr)}
 
   /* — نافذة النتيجة والبطاقات المرتفعة: ظلال أوضح — */
-  .mcrd{box-shadow:0 12px 40px rgba(0,0,0,.55)}
-}
+  html[data-theme="dark"] .mcrd{box-shadow:0 12px 40px rgba(0,0,0,.55)}
+

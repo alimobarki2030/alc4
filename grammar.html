@@ -100,18 +100,19 @@ footer span{color:#FFC800;font-weight:700}
 #access-gate #ag-submit:disabled{opacity:.6;cursor:default}
 #access-gate .ag-err{margin-top:12px;font-size:.78rem;color:#FF4B4B;font-weight:600;min-height:1em}
 
-/* ═══ الوضع الليلي (Dark Mode) — تلقائي حسب إعداد الجهاز ═══
+/* ═══ الوضع الليلي (Dark Mode) — يُفعَّل بزر التبديل (js/theme.js) ═══
    بطاقات القواعد متدرّجة الألوان تبقى كما هي؛ تُضاء عناوين الصفحة الكحلية. */
-@media (prefers-color-scheme: dark){
-  :root{
+html[data-theme="dark"]{color-scheme:dark}
+  html[data-theme="dark"]{
     --bg:#0E1524;--card:#182138;--txt:#E6EBF5;--muted:#9AA6BF;--bdr:#2B3658;
   }
-  body{background:var(--bg);color:var(--txt)}
-  .page-hero .ico,.page-hero h1,
-  #access-gate .ag-brand,#access-gate h2{color:var(--txt)}
-}
+  html[data-theme="dark"] body{background:var(--bg);color:var(--txt)}
+  html[data-theme="dark"] .page-hero .ico,html[data-theme="dark"] .page-hero h1,html[data-theme="dark"] #access-gate .ag-brand,html[data-theme="dark"] #access-gate h2{color:var(--txt)}
+
 </style>
+<script>try{if(localStorage.getItem('alc_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <script src="js/error-report.js"></script>
+<script src="js/theme.js" defer></script>
 </head>
 <body>
 <!-- shared icon sprite (Lucide, inline for offline-first + zero flash) -->
